@@ -17,9 +17,25 @@ auth:
     header: "{}"
 scripts:
   - type: afterResponse
-    code: |-
+    code: |
+      const qa_workshop_package = pm.require('@postvehicle-enterprise-team-aab14b3f-19f1-485e-8d5d-6ef25509/qaworkshoppackage');
+
+      var jsonData = pm.response.json();
+
       pm.test("Status code is 200", function () {
           pm.response.to.have.status(200);
       });
+
+
+      pm.test("VIN is validly-formatted string", function () {
+          console.log("Checking VIN: " + jsonData.vehicle.vin + " ...");
+          pm.expect(qa_workshop_package.isValidVIN(jsonData.vehicle.vin)).to.be.true;
+      });
+
+      //console.log("vehicle info for VIN: ") + jsonData.vehicle.vin);
+      //console
     language: text/javascript
+    packages:
+      "@postvehicle-enterprise-team-aab14b3f-19f1-485e-8d5d-6ef25509/qaworkshoppackage":
+        id: 019f8b47-f648-7ce0-98ae-ab967162e73d
 order: 2000
